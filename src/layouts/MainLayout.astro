@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+const { title } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="terminal-container">
+      <header>
+        <h1>[ SYSTEM_LOG: {title} ]</h1>
+        <nav>
+          <a href="/">HOME</a> | <a href="/archive">ARCHIVE</a> | <a href="/manifest">MANIFEST</a>
+        </nav>
+      </header>
+      <hr />
+      <main>
+        <slot /> </main>
+    </div>
+  </body>
+</html>
+
+<style>
+  .terminal-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+    border: 2px solid var(--ui-border);
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+  }
+  header h1 { font-size: 1.2rem; }
+  nav a { color: var(--neon-green); text-decoration: none; }
+  nav a:hover { background: var(--neon-green); color: black; }
+</style>
