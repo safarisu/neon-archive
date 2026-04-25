@@ -1,11 +1,79 @@
 ---
+import { getCollection } from 'astro:content';
+// 1. Import the type for a Story entry
+import type { CollectionEntry } from 'astro:content';
 import MainLayout from '../layouts/MainLayout.astro';
+
+const allStories = await getCollection('stories');
 ---
-<MainLayout title="NEURAL_LINK_V1">
-  <section>
-    <h2>Latest Transmission</h2>
-    <p>Date: 03.12.2026</p>
-    <p>The stars aren't cold; they're just indifferent. I watched the last freighter leave the belt...</p>
-    <a href="/stories/first-contact">Read Full Entry >></a>
+
+<MainLayout title="NEON_ARCHIVE_ROOT">
+  <section class="terminal-intro">
+    <h2>&gt; DIRECTORY_LISTING: /STORIES/</h2>
+    <p>Searching localized database... {allStories.length} files found.</p>
   </section>
+
+  <hr class="dotted" />
+
+  <ul class="story-list">
+    {allStories.map((story: CollectionEntry<'stories'>) => (
+      <li>
+        <span class="date">[{story.data.publishDate}]</span>
+        <a href={`/stories/${story.id}`}>
+          {story.data.title}
+        </a>
+        <span class="tags">
+          {/* 2. Explicitly type 'tag' as a string */}
+          {story.data.tags.map((tag: string) => `#${tag} `)}
+        </span>
+      </li>
+    ))}
+  </ul>
 </MainLayout>
+
+<style>
+  .story-list {
+    list-style: none;
+    padding: 0;
+  }
+  .story-list li {
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+  .story-list li:hover {
+    background-color: rgba(57, 255, 20, 0.1);
+    cursor: crosshair; 
+  }
+  .story-list a {
+    text-transform: uppercase;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  .story-list a:hover {
+    text-decoration: underline;
+    text-shadow: 0 0 8px var(--neon-green);
+  }
+  .date {
+    color: #555;
+    font-size: 0.8rem;
+  }
+  .tags {
+    color: #008800;
+    font-size: 0.8rem;
+    font-style: italic;
+  }
+  .dotted {
+    border: 0;
+    border-top: 2px dotted var(--ui-border);
+    margin: 1.5rem 0;
+  }
+  h2::after {
+    content: "_";
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+</style>

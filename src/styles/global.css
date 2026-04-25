@@ -27,3 +27,32 @@ body::before {
     background-size: 100% 2px, 3px 100%;
     pointer-events: none;
 }
+.redacted {
+    background-color: #000;
+    color: #000;
+    transition: color 0.3s ease;
+    cursor: help;
+}
+
+.redacted:hover {
+    color: var(--neon-green);
+}
+
+/* Custom Retro Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+    border-left: 1px solid #333;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1a1a1a;
+    border: 1px solid var(--neon-green);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-green);
+}

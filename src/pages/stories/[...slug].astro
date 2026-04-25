@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from "astro:content"; // 1. Add 'render' here
+import type { CollectionEntry } from "astro:content";
+import MainLayout from "../../layouts/MainLayout.astro";
+
+export async function getStaticPaths() {
+    const storyEntries = await getCollection("stories");
+    return storyEntries.map((entry) => ({
+        params: { slug: entry.id }, // 2. Change 'slug' to 'id'
+        props: { entry },
+    }));
+}
+
+interface Props {
+    entry: CollectionEntry<"stories">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry); // 3. Change entry.render() to render(entry)
+---
+
+<MainLayout title={entry.data.title}>
+    <article class="sci-fi-content">
+        <header>
+            <p class="metadata">SOURCE: {entry.id}.md | STATUS: DECRYPTED</p>
+            <h1>{entry.data.title}</h1>
+        </header>
+
+        <div class="content-body">
+            <Content />
+        </div>
+
+        <footer>
+            <hr />
+            {/* Using &lt; avoids the "not escaped" error */}
+            <a href="/">&lt;&lt; RETURN TO ROOT</a>
+        </footer>
+    </article>
+</MainLayout>
+
+<style>
+    .metadata {
+        font-size: 0.7rem;
+        opacity: 0.6;
+        font-family: "Courier New", monospace;
+    }
+    .content-body {
+        line-height: 1.6;
+        margin-top: 2rem;
+    }
+    .content-body :global(h1),
+    .content-body :global(h2) {
+        color: #fff;
+        text-transform: uppercase;
+        background: #222;
+        display: inline-block;
+        padding: 2px 10px;
+        border: 1px solid var(--neon-green);
+    }
+    footer {
+        margin-top: 3rem;
+    }
+    footer a {
+        color: var(--neon-green);
+        text-decoration: none;
+        font-weight: bold;
+    }
+    footer a:hover {
+        background: var(--neon-green);
+        color: black;
+    }
+</style>
