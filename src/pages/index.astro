@@ -1,33 +1,38 @@
 ---
-import { getCollection } from 'astro:content';
-// 1. Import the type for a Story entry
-import type { CollectionEntry } from 'astro:content';
-import MainLayout from '../layouts/MainLayout.astro';
+import { getCollection } from "astro:content";
+import MainLayout from "../layouts/MainLayout.astro";
 
-const allStories = await getCollection('stories');
+// 1. Fetch stories
+const allStories = await getCollection("stories");
+
+// 2. Sort them by date (Newest first) so your homepage feels like a live feed
+const sortedStories = allStories.sort(
+  (a, b) =>
+    new Date(b.data.publishDate).getTime() -
+    new Date(a.data.publishDate).getTime(),
+);
 ---
 
 <MainLayout title="NEON_ARCHIVE_ROOT">
   <section class="terminal-intro">
     <h2>&gt; DIRECTORY_LISTING: /STORIES/</h2>
-    <p>Searching localized database... {allStories.length} files found.</p>
+    <p>Searching localized database... {sortedStories.length} files found.</p>
   </section>
 
   <hr class="dotted" />
 
   <ul class="story-list">
-    {allStories.map((story: CollectionEntry<'stories'>) => (
-      <li>
-        <span class="date">[{story.data.publishDate}]</span>
-        <a href={`/stories/${story.id}`}>
-          {story.data.title}
-        </a>
-        <span class="tags">
-          {/* 2. Explicitly type 'tag' as a string */}
-          {story.data.tags.map((tag: string) => `#${tag} `)}
-        </span>
-      </li>
-    ))}
+    {
+      sortedStories.map((story) => (
+        <li>
+          <span class="date">[{story.data.publishDate}]</span>
+          <a href={`/stories/${story.id}`}>{story.data.title}</a>
+          <span class="tags">
+            {story.data.tags.map((tag: string) => `#${tag} `)}
+          </span>
+        </li>
+      ))
+    }
   </ul>
 </MainLayout>
 
@@ -36,25 +41,37 @@ const allStories = await getCollection('stories');
     list-style: none;
     padding: 0;
   }
+
   .story-list li {
-    margin-bottom: 1rem;
+    padding: 10px;
+    margin-bottom: 0.5rem;
     display: flex;
     gap: 15px;
     align-items: center;
+    border-left: 3px solid transparent;
+    transition:
+      border-left 0.3s ease,
+      background-color 0.3s ease;
   }
+
   .story-list li:hover {
-    background-color: rgba(57, 255, 20, 0.1);
-    cursor: crosshair; 
+    border-left: 3px solid var(--neon-green);
+    background: rgba(57, 255, 20, 0.05);
+    /* cursor: crosshair; */
   }
+
   .story-list a {
     text-transform: uppercase;
     font-weight: bold;
     text-decoration: none;
+    color: var(--neon-green);
   }
+
   .story-list a:hover {
     text-decoration: underline;
-    text-shadow: 0 0 8px var(--neon-green);
+    text-shadow: 0 0 8px #39ff14;
   }
+
   .date {
     color: #555;
     font-size: 0.8rem;
@@ -64,9 +81,10 @@ const allStories = await getCollection('stories');
     font-size: 0.8rem;
     font-style: italic;
   }
+
   .dotted {
     border: 0;
-    border-top: 2px dotted var(--ui-border);
+    border-top: 2px dotted #333;
     margin: 1.5rem 0;
   }
   h2::after {
@@ -74,6 +92,8 @@ const allStories = await getCollection('stories');
     animation: blink 1s step-end infinite;
   }
   @keyframes blink {
-    50% { opacity: 0; }
+    50% {
+      opacity: 0;
+    }
   }
 </style>

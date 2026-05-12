@@ -1,0 +1,74 @@
+---
+import { getCollection } from "astro:content";
+import MainLayout from "../layouts/MainLayout.astro";
+
+const allStories = await getCollection("stories");
+const sortedStories = allStories.sort(
+    (a, b) =>
+        new Date(b.data.publishDate).getTime() -
+        new Date(a.data.publishDate).getTime(),
+);
+---
+
+<MainLayout title="DEEP_STORAGE_ARCHIVE">
+    <h2>&gt; FULL_DATABASE_ACCESS</h2>
+    <p>Warning: Accessing legacy logs. Data integrity not guaranteed.</p>
+
+    <table class="archive-table">
+        <thead>
+            <tr>
+                <th>STAMP</th>
+                <th>IDENTIFIER</th>
+                <th>CATEGORY</th>
+            </tr>
+        </thead>
+        <tbody>
+            {
+                sortedStories.map((story) => (
+                    <tr>
+                        <td>{story.data.publishDate}</td>
+                        <td>
+                            <a href={`/stories/${story.id}`}>
+                                {story.data.title}
+                            </a>
+                        </td>
+                        <td>{story.data.tags[0] || "GENERAL"}</td>
+                    </tr>
+                ))
+            }
+        </tbody>
+    </table>
+</MainLayout>
+
+<style>
+    .archive-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+    }
+    .archive-table th {
+        color: #555;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        text-align: left;
+        padding: 10px;
+        border-bottom: 2px solid #333;
+    }
+    .archive-table td {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+        border-bottom: 1px solid #222;
+    }
+    .archive-table a {
+        color: var(--neon-green);
+        text-decoration: none;
+    }
+    .archive-table a:hover {
+        text-decoration: underline;
+        background: var(--neon-green);
+        color: black;
+    }
+    .archive-table tr:hover {
+        background: rgba(255, 255, 255, 0.02);
+    }
+</style>

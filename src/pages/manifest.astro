@@ -1,0 +1,68 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout title="SYSTEM_MANIFEST">
+    <section class="manifest-grid">
+        <div class="profile-header">
+            <div class="avatar">[ ACCESSING_BIOMETRICS... ]</div>
+            <div class="bio">
+                <h2>ID: ARCHIVIST_01</h2>
+                <p><strong>STATUS:</strong> ACTIVE</p>
+                <p><strong>LOCATION:</strong> SECTOR 7G, NEON ARCHIVE</p>
+            </div>
+        </div>
+
+        <article class="mission">
+            <h3>&gt; MISSION_OBJECTIVE</h3>
+            <p>
+                To document the drifting signals of the late 21st century and
+                preserve the digital ghosts of the pre-void era.
+            </p>
+        </article>
+
+        <table class="specs-table">
+            <tr><th>MODULE</th><th>VERSION</th><th>STATUS</th></tr>
+            <tr><td>Astro_Core</td><td>5.0.1</td><td>OPTIMAL</td></tr>
+            <tr><td>Retro_CSS</td><td>v2005.rel</td><td>STABLE</td></tr>
+            <tr><td>Neural_Link</td><td>MDX_Layer</td><td>ENCRYPTED</td></tr>
+        </table>
+    </section>
+</MainLayout>
+
+<style>
+    .profile-header {
+        display: flex;
+        gap: 20px;
+        border: 1px solid #333;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    .avatar {
+        width: 150px;
+        height: 150px;
+        border: 1px dashed var(--neon-green);
+        display: flex;
+        align-items: center;
+        text-align: center;
+        font-size: 0.7rem;
+        color: #555;
+    }
+    .specs-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 2rem;
+        font-size: 0.8rem;
+    }
+    .specs-table th {
+        text-align: left;
+        background: #111;
+        color: var(--neon-green);
+        padding: 10px;
+        border: 1px solid #333;
+    }
+    .specs-table td {
+        padding: 10px;
+        border: 1px solid #333;
+    }
+</style>
