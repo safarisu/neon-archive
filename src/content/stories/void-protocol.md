@@ -1,6 +1,6 @@
 ---
 title: "The Void Protocol [REDACTED]"
-publishDate: "2026-04-20"
+publishDate: "2025-04-20"
 description: "Classified briefing regarding the disappearance of the freighter Icarus."
 tags: ["classified", "void", "recovery"]
 ---

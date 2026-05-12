@@ -2,10 +2,8 @@
 import { getCollection } from "astro:content";
 import MainLayout from "../layouts/MainLayout.astro";
 
-// 1. Fetch stories
 const allStories = await getCollection("stories");
 
-// 2. Sort them by date (Newest first) so your homepage feels like a live feed
 const sortedStories = allStories.sort(
   (a, b) =>
     new Date(b.data.publishDate).getTime() -
@@ -26,10 +24,20 @@ const sortedStories = allStories.sort(
       sortedStories.map((story) => (
         <li>
           <span class="date">[{story.data.publishDate}]</span>
-          <a href={`/stories/${story.id}`}>{story.data.title}</a>
-          <span class="tags">
-            {story.data.tags.map((tag: string) => `#${tag} `)}
-          </span>
+
+          <div class="story-content">
+            <div class="story-header">
+              <a href={`/stories/${story.id}`}>{story.data.title}</a>
+              <span class="tags">
+                {story.data.tags.map((tag: string) => `#${tag} `)}
+              </span>
+            </div>
+
+            {/* The Excerpt */}
+            <p class="excerpt">
+              {"> "} {story.data.description}
+            </p>
+          </div>
         </li>
       ))
     }
@@ -43,11 +51,11 @@ const sortedStories = allStories.sort(
   }
 
   .story-list li {
-    padding: 10px;
-    margin-bottom: 0.5rem;
+    padding: 15px;
+    margin-bottom: 1rem;
     display: flex;
-    gap: 15px;
-    align-items: center;
+    gap: 20px;
+    align-items: flex-start; /* Changed to start so text aligns top */
     border-left: 3px solid transparent;
     transition:
       border-left 0.3s ease,
@@ -57,7 +65,19 @@ const sortedStories = allStories.sort(
   .story-list li:hover {
     border-left: 3px solid var(--neon-green);
     background: rgba(57, 255, 20, 0.05);
-    /* cursor: crosshair; */
+  }
+
+  .story-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .story-header {
+    display: flex;
+    gap: 15px;
+    align-items: baseline;
+    flex-wrap: wrap;
   }
 
   .story-list a {
@@ -65,6 +85,7 @@ const sortedStories = allStories.sort(
     font-weight: bold;
     text-decoration: none;
     color: var(--neon-green);
+    font-size: 1.1rem;
   }
 
   .story-list a:hover {
@@ -72,13 +93,30 @@ const sortedStories = allStories.sort(
     text-shadow: 0 0 8px #39ff14;
   }
 
+  .excerpt {
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+    color: #888; /* Dimmer than the title */
+    line-height: 1.4;
+    font-family: "Courier New", Courier, monospace;
+    text-indent: -1.2em;
+    padding-left: 1.2em;
+  }
+
   .date {
     color: #555;
     font-size: 0.8rem;
+    padding-top: 4px; /* Align with title text */
+
+    /* fixing breaking-up */
+    white-space: nowrap; /* Prevents the date from breaking into two lines */
+    flex-shrink: 0; /* Tells flexbox: "Do not squeeze this element" */
+    /*width: 100px; /* Optional: Gives a consistent "column" width like a terminal */
   }
+
   .tags {
     color: #008800;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-style: italic;
   }
 
@@ -87,10 +125,12 @@ const sortedStories = allStories.sort(
     border-top: 2px dotted #333;
     margin: 1.5rem 0;
   }
+
   h2::after {
     content: "_";
     animation: blink 1s step-end infinite;
   }
+
   @keyframes blink {
     50% {
       opacity: 0;
