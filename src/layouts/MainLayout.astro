@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 const { title } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
 ---
 
 <html lang="en">
@@ -14,9 +15,9 @@ const { title } = Astro.props;
       <header>
         <h1>[ SYSTEM_LOG: {title} ]</h1>
         <nav>
-          <a href="/">HOME</a> | <a href="/archive">ARCHIVE</a> | <a
-            href="/manifest">MANIFEST</a
-          >
+          <a href={`${import.meta.env.BASE_URL}`}>HOME</a> | <a
+            href={`${import.meta.env.BASE_URL}archive`}>ARCHIVE</a
+          > | <a href={`${import.meta.env.BASE_URL}manifest`}>MANIFEST</a>
         </nav>
       </header>
       <hr />

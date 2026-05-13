@@ -48,7 +48,8 @@ const years = Object.keys(groupedStories).sort((a, b) => b.localeCompare(a));
                                     </td>
                                     <td>{story.data.publishDate}</td>
                                     <td>
-                                        <a href={`/stories/${story.id}`}>
+                                        <a
+                                            href={`${import.meta.env.BASE_URL}stories/${story.id}`}>
                                             {story.data.title}
                                         </a>
                                     </td>

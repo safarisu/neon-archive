@@ -27,7 +27,9 @@ const sortedStories = allStories.sort(
 
           <div class="story-content">
             <div class="story-header">
-              <a href={`/stories/${story.id}`}>{story.data.title}</a>
+              <a href={`${import.meta.env.BASE_URL}stories/${story.id}`}>
+                {story.data.title}
+              </a>
               <span class="tags">
                 {story.data.tags.map((tag: string) => `#${tag} `)}
               </span>
