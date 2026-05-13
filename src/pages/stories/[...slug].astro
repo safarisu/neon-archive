@@ -33,7 +33,7 @@ const { Content } = await render(entry); // 3. Change entry.render() to render(e
         <footer>
             <hr />
             {/* Using &lt; avoids the "not escaped" error */}
-            <a href="/">&lt;&lt; RETURN TO ROOT</a>
+            <a href={`${import.meta.env.BASE_URL}`}>&lt;&lt; RETURN TO ROOT</a>
         </footer>
     </article>
 </MainLayout>
