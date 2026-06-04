@@ -1,5 +1,7 @@
 # 🛸 NEON_ARCHIVE // SYSTEM_ROOT
 
+Deployed at https://safarisu.github.io/neon-archive/
+
 > **STATUS:** ENCRYPTED_UPLINK_ACTIVE
 > **ACCESS_LEVEL:** ARCHIVIST_01
 > **ENCODING:** UTF-8 (Verified)
